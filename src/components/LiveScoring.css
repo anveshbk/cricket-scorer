@@ -1,0 +1,798 @@
+.live-scoring {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.match-info h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+  color: #333;
+}
+
+.match-info p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.current-score {
+  text-align: right;
+}
+
+.score-display {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+}
+
+.score-display .runs {
+  color: #667eea;
+}
+
+.score-display .separator {
+  color: #999;
+  margin: 0 0.5rem;
+}
+
+.score-display .wickets {
+  color: #e74c3c;
+}
+
+.overs-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.target-info {
+  color: #e74c3c;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.super-over-badge {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.super-over-info {
+  background: #fff3cd;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 2px solid #f39c12;
+}
+
+.super-over-info p {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.super-over-info .super-over-rules {
+  font-weight: 600;
+  color: #e67e22;
+  margin-top: 1rem;
+}
+
+.super-over-score {
+  font-size: 1rem;
+  color: #f39c12;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.scoring-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.left-panel, .right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.batsmen-section, .bowler-section {
+  background: #f8f9ff;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.batsmen-section h3, .bowler-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.batsman-card, .bowler-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  border: 2px solid transparent;
+}
+
+.batsman-card.on-strike {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.batsman-name, .bowler-name {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.batsman-stats, .bowler-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+  flex-wrap: wrap;
+}
+
+.bowler-stats-line {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.bowler-stats-line span {
+  white-space: nowrap;
+}
+
+.center-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.scoring-buttons h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.75rem 0;
+  color: #333;
+}
+
+.scoring-buttons h3:first-child {
+  margin-top: 0;
+}
+
+.runs-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.run-btn {
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.2s;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.run-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.run-btn:active {
+  transform: translateY(0);
+}
+
+.runs-0 {
+  background: #95a5a6;
+}
+
+.runs-1, .runs-2, .runs-3 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.runs-4 {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.runs-6 {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.extras-buttons, .wicket-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.extra-btn, .wicket-btn {
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.extra-btn {
+  background: #f39c12;
+  color: white;
+}
+
+.extra-btn:hover {
+  background: #e67e22;
+  transform: translateY(-2px);
+}
+
+.wicket-btn {
+  background: #e74c3c;
+  color: white;
+}
+
+.wicket-btn:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+.actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.action-btn.undo {
+  background: #95a5a6;
+  color: white;
+}
+
+.action-btn.undo:hover {
+  background: #7f8c8d;
+}
+
+.action-btn.scorecard {
+  background: #3498db;
+  color: white;
+}
+
+.action-btn.scorecard:hover {
+  background: #2980b9;
+}
+
+.action-btn.complete {
+  background: #27ae60;
+  color: white;
+}
+
+.action-btn.complete:hover {
+  background: #229954;
+}
+
+.extras-summary {
+  background: #f8f9ff;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.extras-summary h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.extras-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.extras-list .total {
+  font-weight: 600;
+  color: #333;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+@media (max-width: 1024px) {
+  .scoring-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel, .right-panel {
+    order: 2;
+  }
+
+  .center-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .score-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .current-score {
+    text-align: left;
+    width: 100%;
+  }
+
+  .score-display {
+    font-size: 2rem;
+  }
+
+  .runs-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .extras-buttons, .wicket-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .run-btn {
+    padding: 1.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+.ball-wise-runs {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.ball-wise-runs h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: #666;
+}
+
+.runs-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.run-ball {
+  background: #667eea;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.run-ball.extra-code {
+  background: #f39c12;
+}
+
+.extra-runs-modal, .bowler-select-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.extra-runs-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.extra-run-btn {
+  padding: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transition: transform 0.2s;
+}
+
+.extra-run-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cancel-extra-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #95a5a6;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.bowler-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.bowler-option-btn {
+  padding: 1rem;
+  background: #f8f9ff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.bowler-option-btn:hover:not(:disabled) {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.bowler-option-btn:disabled,
+.bowler-option-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #e0e0e0;
+  color: #999;
+}
+
+.innings-complete-screen, .match-complete-screen, .second-innings-setup {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.innings-complete-screen h2, .match-complete-screen h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.innings-summary {
+  background: #f8f9ff;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.innings-summary h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.innings-summary .score {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #667eea;
+  margin: 1rem 0;
+}
+
+.innings-summary .overs {
+  font-size: 1.25rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.innings-summary .target {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #e74c3c;
+  margin-top: 1rem;
+}
+
+.start-second-btn, .start-btn, .complete-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.start-second-btn:hover, .start-btn:hover, .complete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.second-innings-setup {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.second-innings-setup h2 {
+  margin-bottom: 2rem;
+}
+
+.setup-players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.batsmen-setup, .bowler-setup {
+  background: #f8f9ff;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.batsmen-setup h3, .bowler-setup h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.batsmen-setup label, .bowler-setup label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.batsmen-setup select, .bowler-setup select {
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.match-result {
+  margin: 2rem 0;
+}
+
+.match-result .winner {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+}
+
+.match-result .win-by {
+  font-size: 1.25rem;
+  color: #666;
+}
+
+.final-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.final-score {
+  background: #f8f9ff;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.final-score h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.final-score p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.match-complete-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.save-btn {
+  background: #27ae60;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+@media (max-width: 768px) {
+  .setup-players {
+    grid-template-columns: 1fr;
+  }
+
+  .live-scoring {
+    padding: 1rem;
+  }
+
+  .score-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .current-score {
+    text-align: left;
+    width: 100%;
+  }
+
+  .score-display {
+    font-size: 2rem;
+  }
+
+  .scoring-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .batsmen-section,
+  .bowler-section {
+    order: 2;
+  }
+
+  .center-panel {
+    order: 1;
+  }
+
+  .scoring-buttons {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .run-btn {
+    padding: 1rem 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .batsman-card,
+  .bowler-card {
+    padding: 1rem;
+  }
+
+  .bowler-stats-line {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .match-info h2 {
+    font-size: 1.25rem;
+  }
+
+  .match-info p {
+    font-size: 0.85rem;
+  }
+
+  .overs-info {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .extras-summary {
+    margin-top: 1rem;
+  }
+
+  .extras-list {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+    max-width: 90vw;
+  }
+
+  .bowler-list {
+    grid-template-columns: 1fr;
+  }
+
+  .final-scores {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .extra-runs-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .match-complete-actions {
+    flex-direction: column;
+  }
+
+  .complete-btn,
+  .save-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .score-display {
+    font-size: 1.75rem;
+  }
+
+  .scoring-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .run-btn {
+    padding: 0.75rem 0.25rem;
+    font-size: 1.1rem;
+  }
+
+  .batsman-stats,
+  .bowler-stats {
+    font-size: 0.85rem;
+  }
+}
+

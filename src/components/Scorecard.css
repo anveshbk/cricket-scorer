@@ -1,0 +1,197 @@
+.scorecard {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scorecard-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.scorecard-header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.scorecard-header p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.match-result {
+  margin-top: 1rem;
+}
+
+.result-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.scorecard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.innings-section {
+  background: #f8f9ff;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.innings-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.innings-summary {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 6px;
+}
+
+.score-summary {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.score-summary .runs {
+  color: #667eea;
+}
+
+.score-summary .separator {
+  color: #999;
+  margin: 0 0.5rem;
+}
+
+.score-summary .wickets {
+  color: #e74c3c;
+}
+
+.score-summary .overs {
+  color: #666;
+  font-size: 1.25rem;
+  margin-left: 0.5rem;
+}
+
+.extras-info {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.stats-table {
+  margin-top: 1.5rem;
+}
+
+.stats-table h4 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.stats-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.stats-table thead {
+  background: #667eea;
+  color: white;
+}
+
+.stats-table th {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.stats-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.stats-table tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.stats-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.stats-table td {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.scorecard-actions {
+  margin-top: 2rem;
+  text-align: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.back-scoring-btn {
+  background: #3498db;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.back-scoring-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.new-match-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.new-match-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 768px) {
+  .scorecard {
+    padding: 1rem;
+  }
+
+  .stats-table {
+    overflow-x: auto;
+  }
+
+  .stats-table table {
+    min-width: 600px;
+  }
+
+  .score-summary {
+    font-size: 1.5rem;
+  }
+}
+
